@@ -1,0 +1,364 @@
+
+/* 🎨 WARNA DASAR UNUJA */
+:root {
+  --biru-tua: #0056A3;
+  --biru-muda: #1E88E5;
+  --biru-gradient: linear-gradient(135deg, #0056A3, #1E88E5);
+  --biru-hover: #1565c0;
+  --sidebar-bg: #003b73;
+}
+
+/* 🌐 BODY */
+body {
+  background-color: #f3f6fb;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
+}
+
+/* =====================================================
+   🧭 SIDEBAR
+   ===================================================== */
+.sidebar {
+  background: var(--sidebar-bg);
+  color: #cbd5e0;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.2s ease;
+  z-index: 50;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 🧩 LOGO HEADER */
+.logo-header {
+  background: var(--biru-gradient);
+  text-align: center;
+  padding: 1.5rem 0;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.logo-header img {
+  width: 60px;
+  height: 60px;
+  border-radius: 9999px;
+  margin: 0 auto 0.75rem;
+  border: 2px solid white;
+  object-fit: contain;
+}
+
+.logo-header h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* =====================================================
+   📋 MENU NAVIGASI
+   ===================================================== */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: #dbeafe;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+.nav-link-active {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 #fff;
+}
+
+/* =====================================================
+   🔘 TOMBOL & AKSI
+   ===================================================== */
+
+/* Tombol Tambah */
+.btn-add {
+  background: var(--biru-gradient);
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.btn-add:hover {
+  background: linear-gradient(135deg, #1E88E5, #42A5F5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Tombol Logout */
+.btn-logout {
+  background: linear-gradient(135deg, #0056A3, #1E88E5);
+  color: white;
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+.btn-logout:hover {
+  background: #1E88E5;
+  transform: scale(1.03);
+}
+
+/* =====================================================
+   🧱 HEADER & KONTEN
+   ===================================================== */
+.header-card {
+  background: var(--biru-gradient);
+  color: white;
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* =====================================================
+   📊 TABEL & KOTAK DATA
+   ===================================================== */
+.table-container {
+  background: white;
+  border-radius: 1rem;
+  overflow-x: auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #f9fafb;
+  color: #374151;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-bottom: 2px solid #e5e7eb;
+  text-align: left;
+}
+
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+}
+
+tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* =====================================================
+   ⚙️ ANIMASI & RESPONSIF
+   ===================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* =====================================================
+   🦶 FOOTER
+   ===================================================== */
+footer {
+  color: #6b7280;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1rem;
+}
+
+/* =====================================================
+   📱 RESPONSIVE (HP & TABLET)
+   ===================================================== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    height: 100vh;
+    z-index: 50;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .logo-header img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .header-card {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+/* 🎨 Tema Utama UNUJA */
+:root {
+  --biru-tua: #0056A3;
+  --biru-muda: #1E88E5;
+  --kuning-utama: #FFD700;
+}
+
+/* Dasar */
+body {
+  background-color: #f5f7fb;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
+}
+
+/* Navbar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* Efek hover link */
+nav a {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+nav a:hover {
+  transform: translateY(-1px);
+}
+
+/* Tombol logout */
+button {
+  transition: all 0.3s ease;
+}
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* Kartu dan tabel */
+.bg-white {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Animasi lembut */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Animasi loading bar */
+#loading-bar {
+  box-shadow: 0 0 8px rgba(30, 136, 229, 0.5);
+}
+/* resources/css/app.css (tambahkan di akhir) */
+#loading-bar {
+  box-shadow: 0 0 8px rgba(30, 136, 229, 0.45);
+  pointer-events: none;
+}
+
+/* Animasi kecil untuk body (dipakai di script) */
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* kelas bantu (untuk efek tombol) */
+.scale-95 { transform: scale(.95); transition: transform .12s ease; }
+/* ==========================================================
+   ⚡ ANIMASI TRANSISI HALAMAN (FADE IN / FADE OUT)
+   ========================================================== */
+body {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+body.page-enter {
+  opacity: 0;
+}
+
+body.page-enter-active {
+  opacity: 1;
+}
+
+body.page-leave {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* PERBAIKI TABEL ANDA */
+#tabelPeminjaman {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+#tabelPeminjaman th,
+#tabelPeminjaman td {
+  vertical-align: middle !important;
+  text-align: center !important;
+  padding: 12px 8px !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+#tabelPeminjaman th {
+  background-color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+/* Pastikan tidak ada overflow horizontal */
+.table-container {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+}
+
+.nav-tabs .nav-link {
+    color: #0d6efd !important; /* biru normal */
+    font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+    border: none;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #0a58ca !important;
+    background-color: rgba(13, 110, 253, 0.1);
+}
